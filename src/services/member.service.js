@@ -22,6 +22,12 @@ export function updateMember(memberId, name) {
   });
 }
 
+// Sil'e basınca Network'te DELETE /api/members/deleteMember/{id} görünür.
+// Üye adı değil kimliği (id) gönderilir; aynı adlı iki üyeden yalnızca seçilen silinir.
+export function deleteMember(memberId) {
+  return request(`/api/members/deleteMember/${memberId}`, { method: 'DELETE' });
+}
+
 export function getMemberLessons(memberId, options) {
   return request(`/api/members/getMemberLessons/${memberId}`, options);
 }
