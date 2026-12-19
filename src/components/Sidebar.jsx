@@ -5,6 +5,7 @@ const groups = [
   { label: 'Günlük işler', links: [
     ['home', 'Genel Bakış', 'home'], ['sessions', 'Ders Programı', 'calendar'],
     ['members', 'Üyeler', 'members'], ['registrations', 'Ders Kayıtları', 'check'], ['dues', 'Aidatlar', 'dues'],
+    ['reports', 'Raporlar', 'chart'],
   ] },
   { label: 'Stüdyo ayarları', links: [
     ['rooms', 'Salonlar', 'rooms'], ['trainers', 'Eğitmenler', 'trainers'], ['lessons', 'Ders Türleri', 'lessons'],
