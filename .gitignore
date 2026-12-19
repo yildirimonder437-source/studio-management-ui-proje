@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+
+# Local settings and editor files
+.env.*
+!.env.example
+*.local
+.vscode/
+.idea/
+.DS_Store
+
+_yedek_oncesi/
