@@ -1,4 +1,4 @@
-// Ders oturumlarını okur, oluşturur ve günceller; program filtrelerini API’ye iletir.
+// Ders oturumlarını ve üye–oturum kayıtlarını okur, oluşturur, günceller ve siler.
 import { request } from '../api.js';
 
 export function getTodaySessions(options) {
@@ -35,4 +35,29 @@ export function createSession(values) {
 
 export function updateSession(id, values) {
   return request(`/api/sessions/updateSession/${id}`, { method: 'PUT', body: toSessionBody(values) });
+}
+
+export function deleteSession(id) {
+  return request(`/api/sessions/deleteSession/${id}`, { method: 'DELETE' });
+}
+
+// ---- Üye–oturum kayıtları (Ders Kayıtları) ----
+export function getSessionBookings(sessionId, options) {
+  return request(`/api/sessions/getSessionBookings/${sessionId}`, options);
+}
+
+export function getMemberBookings(memberId, options) {
+  return request(`/api/sessions/getMemberBookings/${memberId}`, options);
+}
+
+export function createSessionBooking(sessionId, memberId) {
+  return request('/api/sessions/createSessionBooking', {
+    method: 'POST',
+    body: { sessionId: Number(sessionId), memberId: Number(memberId) },
+  });
+}
+
+// Yalnızca kayıt satırı silinir; üye ve oturum korunur.
+export function deleteSessionBooking(bookingId) {
+  return request(`/api/sessions/deleteSessionBooking/${bookingId}`, { method: 'DELETE' });
 }

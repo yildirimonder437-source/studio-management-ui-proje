@@ -1,9 +1,10 @@
-// Üye listesini, aramayı ve üye ekleme veya düzenleme ekranını yönetir.
+// Üye listesini, aramayı, üye ekleme/düzenleme ekranını ve silme onayını yönetir.
 import { useCallback, useState } from 'react';
-import { createMember, getMemberById, getMembers, updateMember } from '../services/member.service.js';
+import { createMember, deleteMember, getMemberById, getMembers, updateMember } from '../services/member.service.js';
 import useResource from '../hooks/useResource.js';
 import { PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm, { nameField } from '../components/EditForm.jsx';
+import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import Icon from '../components/Icon.jsx';
 
 function MemberEditor({ id, onSaved, onCancel }) {
@@ -34,6 +35,7 @@ export default function MembersPage({ startCreating = false }) {
   const members = useResource(getMembers);
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState(startCreating ? {} : null);
+  const [deleting, setDeleting] = useState(null); // Silinmek üzere seçilen üye: { id, name }
   const [notice, setNotice] = useState('');
   return (
     <>
@@ -132,6 +134,17 @@ export default function MembersPage({ startCreating = false }) {
                             <a className="text-button" href={`#dues/${member.id}`}>
                               Aidatlar
                             </a>
+                            <button
+                              className="text-button danger"
+                              onClick={() => {
+                                // Silinecek kayıt satırdaki üyedir; kimliği (member.id) bu satırdan gelir.
+                                setDeleting(member);
+                                setNotice('');
+                              }}
+                              aria-label={`${member.name} (#${member.id}) üyesini sil`}
+                            >
+                              Sil
+                            </button>
                           </div>
                         </td>
                       </tr>
@@ -147,6 +160,31 @@ export default function MembersPage({ startCreating = false }) {
           }}
         </Resource>
       </section>
+      {/* Silme akışı: Onaylanınca member.service.js → deleteMember(id) ile DELETE isteği gider.
+          Hata olursa (404, bağlantı) pencere açık kalır, API'nin mesajı gösterilir ve liste değişmez. */}
+      {deleting && (
+        <ConfirmDialog
+          title="Üye silinsin mi?"
+          onConfirm={() => deleteMember(deleting.id)}
+          onClose={(done) => {
+            if (done) {
+              // API 204 döndürdü: bilgi mesajı gösterilir ve liste API'den yeniden alınır (GET getMembers).
+              setNotice(`${deleting.name} (#${deleting.id}) silindi.`);
+              if (editing?.id === deleting.id) setEditing(null);
+              members.reload();
+            }
+            setDeleting(null);
+          }}
+        >
+          <p>
+            <strong>{deleting.name}</strong> · Üye no <strong>#{deleting.id}</strong>
+          </p>
+          <p className="muted">
+            Yalnızca bu üye numarasına sahip kayıt silinir; aynı adlı diğer üyeler etkilenmez. Üyenin ders kayıtları,
+            oturum kayıtları ve aidat kayıtları da kaldırılır. Bu işlem geri alınamaz.
+          </p>
+        </ConfirmDialog>
+      )}
     </>
   );
 }
