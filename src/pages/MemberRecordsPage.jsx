@@ -1,4 +1,5 @@
-// Seçilen üyenin ders kayıtlarını, aylık ücretini ve dönem aidatını yönetir.
+// Ders Kayıtları: üyenin ders türü kayıtları + oturum kayıtları.
+// Aidatlar: tüm üyelerin aidat takibi + seçilen üyenin aylık ücreti ve dönem aidatı.
 import { useCallback, useState } from 'react';
 import { money, studioDate } from '../api.js';
 import { getLessonTypes } from '../services/catalog.service.js';
@@ -15,6 +16,8 @@ import useResource from '../hooks/useResource.js';
 import { PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm, { amountField } from '../components/EditForm.jsx';
 import Icon from '../components/Icon.jsx';
+import MemberBookings from '../components/MemberBookings.jsx';
+import DueTracker from '../components/DueTracker.jsx';
 
 function Lessons({ memberId }) {
   const options = useResource(getLessonTypes);
@@ -68,7 +71,7 @@ function Lessons({ memberId }) {
   );
 }
 // Ayın aidatı üye numarası ve dönem bilgisiyle bulunur.
-function PeriodDue({ memberId, period }) {
+function PeriodDue({ memberId, period, onChanged }) {
   const loadDue = useCallback(
     (options) => getMemberDue(memberId, period, options),
     [memberId, period],
@@ -108,6 +111,7 @@ function PeriodDue({ memberId, period }) {
               await updateMemberDue(memberId, period, values);
               setNotice('Dönem tutarı ve ödeme durumu kaydedildi.');
               due.reload();
+              onChanged?.();
             }}
           />
         </>
@@ -115,7 +119,7 @@ function PeriodDue({ memberId, period }) {
     </Resource>
   );
 }
-function Dues({ memberId }) {
+function Dues({ memberId, onChanged }) {
   const loadMonthlyFee = useCallback(
     (options) => getMemberMonthlyFee(memberId, options),
     [memberId],
@@ -171,7 +175,7 @@ function Dues({ memberId }) {
           />
         </label>
         {/^\d{4}-(0[1-9]|1[0-2])$/.test(period) && Number(period.slice(0, 4)) > 0 ? (
-          <PeriodDue key={`${period}:${dueRevision}`} memberId={memberId} period={period} />
+          <PeriodDue key={`${period}:${dueRevision}`} memberId={memberId} period={period} onChanged={onChanged} />
         ) : (
           <div className="feedback empty">Ödeme bilgisi için geçerli bir dönem seçin.</div>
         )}
@@ -182,6 +186,9 @@ function Dues({ memberId }) {
 export default function MemberRecordsPage({ kind, memberId }) {
   const members = useResource(getMembers);
   const [revision, setRevision] = useState(0);
+  // Aidat listesi ile üye bazlı dönem formu aynı veriyi değiştirir; biri kaydedince diğeri yenilenir.
+  const [trackerRevision, setTrackerRevision] = useState(0);
+  const [memberDueRevision, setMemberDueRevision] = useState(0);
   const isDues = kind === 'dues';
   return (
     <>
@@ -189,8 +196,8 @@ export default function MemberRecordsPage({ kind, memberId }) {
         title={isDues ? 'Aidatlar' : 'Ders Kayıtları'}
         description={
           isDues
-            ? 'Üye aidatlarını ve aylık ödeme durumlarını takip edin.'
-            : 'Üyelerin katıldığı ders türlerini yönetin.'
+            ? 'Aidat ekleyin, ödendi / bekliyor durumunu değiştirin ve hatalı kayıtları silin.'
+            : 'Üyelerin ders türü kayıtlarını ve katılacakları oturumları yönetin.'
         }
       >
         <button
@@ -211,6 +218,11 @@ export default function MemberRecordsPage({ kind, memberId }) {
             : items[0];
           return (
             <>
+              {isDues && (
+                <DueTracker key={`tracker:${revision}`} members={items} refreshKey={trackerRevision}
+                  onChanged={() => setMemberDueRevision((v) => v + 1)} />
+              )}
+              {isDues && <h2 className="section-title">Üye bazında aidat tanımı</h2>}
               <section className="panel filter-panel">
                 <label className="field member-picker">
                   <span>İşlem yapılacak üye</span>
@@ -233,7 +245,14 @@ export default function MemberRecordsPage({ kind, memberId }) {
               </section>
               {selected ? (
                 <div key={`${selected.id}:${revision}`}>
-                  {isDues ? <Dues memberId={selected.id} /> : <Lessons memberId={selected.id} />}
+                  {isDues ? (
+                    <Dues key={memberDueRevision} memberId={selected.id} onChanged={() => setTrackerRevision((v) => v + 1)} />
+                  ) : (
+                    <>
+                      <MemberBookings memberId={selected.id} memberName={selected.name} />
+                      <Lessons memberId={selected.id} />
+                    </>
+                  )}
                 </div>
               ) : (
                 <div className="feedback empty">
