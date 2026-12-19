@@ -2,7 +2,14 @@
 
 Pilates / yoga stüdyosu yönetim paneli (**React 19 + Vite**). Üyeler, salonlar, eğitmenler, ders türleri, ders programı, üye–oturum kayıtları, aidat takibi ve tahsilat raporları için ekranlar içerir. Arayüz veriyi **yalnızca Studio Management API** üzerinden alır ve değiştirir; Supabase'e doğrudan bağlanmaz.
 
-> API reposu: **Studio Management API** (.NET 10, Supabase PostgreSQL). Önce API çalışmalıdır.
+> API (.NET 10, Supabase PostgreSQL) önce çalışmalıdır.
+
+## Repolar
+
+| | Bu proje (benim reponu) | Başlangıç reposu (ders için verilen) |
+|---|---|---|
+| **API** | [yildirimonder437-source/studio-management-api](https://github.com/yildirimonder437-source/studio-management-api) | [goncakoprulu/studio-management-api](https://github.com/goncakoprulu/studio-management-api) |
+| **UI** | [yildirimonder437-source/studio-management-ui-proje](https://github.com/yildirimonder437-source/studio-management-ui-proje) | [goncakoprulu/studio-management-starter](https://github.com/goncakoprulu/studio-management-starter) |
 
 ---
 
@@ -80,7 +87,7 @@ src/
 
 ## 5. Hazır gelen / değiştirilen / eklenen
 
-**Başlangıç reposu:** Studio Management UI (ders için verilen başlangıç projesi). UI sıfırdan yazılmadı; üzerine geliştirildi.
+**Başlangıç reposu:** [goncakoprulu/studio-management-starter](https://github.com/goncakoprulu/studio-management-starter) (ders için verilen başlangıç projesi). UI sıfırdan yazılmadı; üzerine geliştirildi. `main` dalındaki ilk commit başlangıç hâlidir, `developer` dalındaki commit'ler benim eklemelerimdir.
 
 | | Dosyalar |
 |---|---|
