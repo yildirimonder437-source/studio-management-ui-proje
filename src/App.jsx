@@ -19,7 +19,7 @@ export default function App() {
   }, []);
   // page: sayfa adı, param / param2: adresteki parametreler (üye kimliği, "new", "room" + salon kimliği).
   const [page, param, param2] = route.split('/');
-  useEffect(() => { document.title = `${navigation.find(([id]) => id === page)?.[1] || 'Sayfa bulunamadı'} · Studio`; }, [page]);
+  useEffect(() => { document.title = `${navigation.find(([id]) => id === page)?.[1] || 'Sayfa bulunamadı'} · Yıldırım Pilates`; }, [page]);
   let content;
   if (page === 'home') content = <HomePage/>;
   else if (['rooms', 'trainers', 'lessons'].includes(page)) content = <CatalogPage key={page} kind={page}/>;

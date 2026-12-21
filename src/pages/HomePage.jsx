@@ -78,37 +78,44 @@ export default function HomePage() {
           <a className="button studio-action-outline" href="#members/new"><Icon name="member-add" size={18} /> Yeni üye</a>
         </div>
       </div>
-      {/* Karşılama görseli: cam Pilates halkası, altın küre ve ince çizgiler (yalnızca süs, ekran okuyucudan gizli) */}
-      <svg className="studio-motion" viewBox="0 0 440 280" fill="none" aria-hidden="true">
+      {/* Karşılama görseli: altın küre, cam Pilates halkası, ince yörünge ve ışık (yalnızca süs, ekran okuyucudan gizli) */}
+      <svg className="studio-motion" viewBox="0 0 460 300" fill="none" aria-hidden="true">
         <defs>
-          <radialGradient id="hero-glow" cx="62%" cy="46%" r="48%"><stop offset="0" stopColor="#e3cc9b" stopOpacity=".32" /><stop offset="1" stopColor="#e3cc9b" stopOpacity="0" /></radialGradient>
-          <linearGradient id="ring-front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fbf3e2" /><stop offset=".45" stopColor="#d9bd86" /><stop offset="1" stopColor="#7d5a30" /></linearGradient>
-          <linearGradient id="ring-back" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6d5634" /><stop offset="1" stopColor="#2b241a" /></linearGradient>
-          <radialGradient id="sphere" cx="36%" cy="32%" r="70%"><stop offset="0" stopColor="#fff6e2" /><stop offset=".35" stopColor="#e2c58f" /><stop offset=".75" stopColor="#9c7540" /><stop offset="1" stopColor="#4d3a22" /></radialGradient>
-          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".22" /><stop offset="1" stopColor="#fff" stopOpacity=".03" /></linearGradient>
-          <radialGradient id="shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#000" stopOpacity=".45" /><stop offset="1" stopColor="#000" stopOpacity="0" /></radialGradient>
+          <radialGradient id="hero-glow" cx="64%" cy="46%" r="50%"><stop offset="0" stopColor="#a974ff" stopOpacity=".42" /><stop offset=".55" stopColor="#7c3aed" stopOpacity=".12" /><stop offset="1" stopColor="#7c3aed" stopOpacity="0" /></radialGradient>
+          <radialGradient id="sphere" cx="34%" cy="28%" r="74%"><stop offset="0" stopColor="#fffbea" /><stop offset=".22" stopColor="#f6e4b2" /><stop offset=".5" stopColor="#e2c07d" /><stop offset=".8" stopColor="#8e6b2e" /><stop offset="1" stopColor="#2d1f0b" /></radialGradient>
+          <radialGradient id="sphere-rim" cx="50%" cy="50%" r="50%"><stop offset=".82" stopColor="#c4a0ff" stopOpacity="0" /><stop offset="1" stopColor="#c4a0ff" stopOpacity=".55" /></radialGradient>
+          <linearGradient id="ring-front" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#c4a0ff" stopOpacity=".55" /><stop offset=".45" stopColor="#f4dfa8" /><stop offset=".7" stopColor="#e2c07d" /><stop offset="1" stopColor="#8b5cf6" stopOpacity=".7" /></linearGradient>
+          <linearGradient id="ring-back" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor="#8b5cf6" stopOpacity=".5" /><stop offset="1" stopColor="#3b1a6b" stopOpacity=".7" /></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c4a0ff" stopOpacity=".22" /><stop offset="1" stopColor="#e2c07d" stopOpacity=".04" /></linearGradient>
+          <radialGradient id="shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#05020b" stopOpacity=".7" /><stop offset="1" stopColor="#05020b" stopOpacity="0" /></radialGradient>
+          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
         </defs>
-        <rect width="440" height="280" fill="url(#hero-glow)" />
-        <g stroke="#e3cc9b" strokeOpacity=".16">
-          <circle cx="270" cy="140" r="118" />
-          <circle cx="270" cy="140" r="86" strokeDasharray="2 6" />
-          <path d="M120 250 410 34M150 262 438 70" />
+        <rect width="460" height="300" fill="url(#hero-glow)" />
+        <g stroke="#c4a0ff" strokeOpacity=".16">
+          <ellipse cx="292" cy="150" rx="150" ry="150" />
+          <ellipse cx="292" cy="150" rx="104" ry="104" strokeDasharray="2 7" />
+          <path d="M140 290 452 22" />
         </g>
-        <ellipse cx="270" cy="236" rx="110" ry="14" fill="url(#shadow)" />
-        <rect x="178" y="62" width="150" height="150" rx="18" transform="rotate(24 253 137)" fill="url(#glass)" stroke="#fff" strokeOpacity=".28" />
-        <g transform="rotate(-16 270 140)">
-          <ellipse cx="270" cy="140" rx="132" ry="54" stroke="url(#ring-back)" strokeWidth="15" />
+        <ellipse cx="292" cy="262" rx="118" ry="13" fill="url(#shadow)" />
+        <rect x="222" y="82" width="136" height="136" rx="28" transform="rotate(38 290 150)" fill="url(#glass)" stroke="#f4dfa8" strokeOpacity=".28" />
+        <g transform="rotate(-14 292 150)">
+          <ellipse cx="292" cy="150" rx="146" ry="48" stroke="url(#ring-back)" strokeWidth="9" />
+          <ellipse cx="292" cy="150" rx="146" ry="48" stroke="#8b5cf6" strokeOpacity=".35" strokeWidth="14" filter="url(#soft)" />
         </g>
-        <circle cx="282" cy="132" r="46" fill="url(#sphere)" />
-        <ellipse cx="268" cy="114" rx="16" ry="9" fill="#fff" fillOpacity=".35" transform="rotate(-28 268 114)" />
-        <g transform="rotate(-16 270 140)">
-          <path d="M138 140A132 54 0 0 0 402 140" stroke="url(#ring-front)" strokeWidth="15" strokeLinecap="round" />
-          <path d="M146 146A124 46 0 0 0 394 146" stroke="#fff" strokeOpacity=".45" strokeWidth="1.5" />
-          <rect x="128" y="124" width="22" height="34" rx="8" fill="#2b2620" stroke="#e3cc9b" strokeOpacity=".6" />
-          <rect x="390" y="124" width="22" height="34" rx="8" fill="#2b2620" stroke="#e3cc9b" strokeOpacity=".6" />
+        <g className="orb">
+          <circle cx="292" cy="140" r="58" fill="#e2c07d" opacity=".35" filter="url(#soft)" />
+          <circle cx="292" cy="140" r="52" fill="url(#sphere)" />
+          <circle cx="292" cy="140" r="52" fill="url(#sphere-rim)" />
+          <ellipse cx="274" cy="118" rx="17" ry="10" fill="#fff" fillOpacity=".4" transform="rotate(-30 274 118)" />
         </g>
-        <circle cx="356" cy="70" r="5" fill="#e3cc9b" />
-        <circle cx="160" cy="64" r="2.5" fill="#fbf3e2" fillOpacity=".7" />
+        <g transform="rotate(-14 292 150)">
+          <path d="M146 150A146 48 0 0 0 438 150" stroke="url(#ring-front)" strokeWidth="9" strokeLinecap="round" />
+          <path d="M156 156A136 40 0 0 0 428 156" stroke="#fff" strokeOpacity=".35" strokeWidth="1.2" />
+        </g>
+        <circle cx="404" cy="62" r="3.5" fill="#f4dfa8" />
+        <circle cx="404" cy="62" r="9" fill="#f4dfa8" opacity=".25" filter="url(#soft)" />
+        <circle cx="186" cy="232" r="3" fill="#c4a0ff" />
+        <circle cx="186" cy="232" r="8" fill="#c4a0ff" opacity=".3" filter="url(#soft)" />
       </svg>
     </section>
 
