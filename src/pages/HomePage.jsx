@@ -39,15 +39,26 @@ const loadCollection = (options) => getCollectionReport({ date: studioDate() }, 
 function FinanceSummary({ data }) {
   const total = data.monthlyCollected + data.pendingAmount;
   const ratio = total > 0 ? Math.round((data.monthlyCollected / total) * 100) : 0;
-  return <a className="finance-strip" href="#reports" aria-label="Tahsilat özeti, Raporlar sayfasını aç">
-    <div className="finance-item"><span>Bu hafta tahsilat</span><strong>{money(data.weeklyCollected)}</strong><small>{data.weeklyPaidCount} ödeme</small></div>
-    <div className="finance-item"><span>Bu ay tahsilat</span><strong>{money(data.monthlyCollected)}</strong><small>{data.monthlyPaidCount} ödeme</small></div>
-    <div className="finance-item pending"><span>Bekleyen aidat</span><strong>{money(data.pendingAmount)}</strong><small>{data.pendingCount} kayıt</small></div>
-    <div className="finance-item finance-ratio">
-      <span>Tahsilat oranı</span><strong>%{ratio}</strong>
+  const cards = [
+    ['Haftalık tahsilat', money(data.weeklyCollected), `${data.weeklyPaidCount} ödeme`, 'dues', 'collected'],
+    ['Aylık tahsilat', money(data.monthlyCollected), `${data.monthlyPaidCount} ödeme`, 'chart', 'collected'],
+    ['Bekleyen aidat', money(data.pendingAmount), `${data.pendingCount} kayıt ödeme bekliyor`, 'calendar', 'pending'],
+  ];
+  return <div className="finance-grid">
+    {cards.map(([label, value, caption, icon, tone]) => <a key={label} className={`finance-card ${tone}`} href="#reports">
+      <span className="finance-icon"><Icon name={icon} size={20} /></span>
+      <span className="finance-label">{label}</span>
+      <strong className="finance-value">{value}</strong>
+      <small>{caption}</small>
+    </a>)}
+    <a className="finance-card ratio" href="#reports">
+      <span className="finance-icon"><Icon name="check" size={20} /></span>
+      <span className="finance-label">Tahsilat oranı</span>
+      <strong className="finance-value">%{ratio}</strong>
       <span className="bar-track" aria-hidden="true"><span className="bar-fill" style={{ width: `${ratio}%` }} /></span>
-    </div>
-  </a>;
+      <small>Bu ay tahsil edilen / toplam</small>
+    </a>
+  </div>;
 }
 
 export default function HomePage() {
@@ -67,16 +78,37 @@ export default function HomePage() {
           <a className="button studio-action-outline" href="#members/new"><Icon name="member-add" size={18} /> Yeni üye</a>
         </div>
       </div>
-      <svg className="studio-motion" viewBox="0 0 420 236" fill="none" aria-hidden="true">
-        <defs><pattern id="studio-grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0v23" stroke="#e4ecd9" strokeOpacity=".24" /></pattern></defs>
-        <path fill="url(#studio-grid)" opacity=".48" d="M0 0h420v236H0z" />
-        <circle cx="298" cy="116" r="86" fill="#e6a88b" />
-        <circle cx="298" cy="116" r="72" stroke="#213b2e" strokeOpacity=".55" strokeDasharray="3 7" />
-        <path d="M12 189c55 0 95-4 136-37 39-32 58-99 111-113 60-16 135 35 163 78" stroke="#f4f2dd" strokeWidth="2.4" />
-        <path d="M19 213c104-6 123-32 153-64 43-47 76-67 117-68 55-1 99 23 131 48" stroke="#f4f2dd" strokeWidth="1.4" strokeOpacity=".69" />
-        <path d="M66 231c67-11 110-32 133-60 29-35 52-54 96-48 26 3 89 28 125 51" stroke="#f4f2dd" strokeWidth="1.4" strokeOpacity=".65" />
-        <circle cx="148" cy="152" r="5" fill="#f4f2dd" stroke="#20382d" strokeWidth="2" />
-        <path d="M298 101v30m-15-15h30" stroke="#213b2e" strokeWidth="1.4" />
+      {/* Karşılama görseli: cam Pilates halkası, altın küre ve ince çizgiler (yalnızca süs, ekran okuyucudan gizli) */}
+      <svg className="studio-motion" viewBox="0 0 440 280" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="hero-glow" cx="62%" cy="46%" r="48%"><stop offset="0" stopColor="#e3cc9b" stopOpacity=".32" /><stop offset="1" stopColor="#e3cc9b" stopOpacity="0" /></radialGradient>
+          <linearGradient id="ring-front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fbf3e2" /><stop offset=".45" stopColor="#d9bd86" /><stop offset="1" stopColor="#7d5a30" /></linearGradient>
+          <linearGradient id="ring-back" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6d5634" /><stop offset="1" stopColor="#2b241a" /></linearGradient>
+          <radialGradient id="sphere" cx="36%" cy="32%" r="70%"><stop offset="0" stopColor="#fff6e2" /><stop offset=".35" stopColor="#e2c58f" /><stop offset=".75" stopColor="#9c7540" /><stop offset="1" stopColor="#4d3a22" /></radialGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".22" /><stop offset="1" stopColor="#fff" stopOpacity=".03" /></linearGradient>
+          <radialGradient id="shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#000" stopOpacity=".45" /><stop offset="1" stopColor="#000" stopOpacity="0" /></radialGradient>
+        </defs>
+        <rect width="440" height="280" fill="url(#hero-glow)" />
+        <g stroke="#e3cc9b" strokeOpacity=".16">
+          <circle cx="270" cy="140" r="118" />
+          <circle cx="270" cy="140" r="86" strokeDasharray="2 6" />
+          <path d="M120 250 410 34M150 262 438 70" />
+        </g>
+        <ellipse cx="270" cy="236" rx="110" ry="14" fill="url(#shadow)" />
+        <rect x="178" y="62" width="150" height="150" rx="18" transform="rotate(24 253 137)" fill="url(#glass)" stroke="#fff" strokeOpacity=".28" />
+        <g transform="rotate(-16 270 140)">
+          <ellipse cx="270" cy="140" rx="132" ry="54" stroke="url(#ring-back)" strokeWidth="15" />
+        </g>
+        <circle cx="282" cy="132" r="46" fill="url(#sphere)" />
+        <ellipse cx="268" cy="114" rx="16" ry="9" fill="#fff" fillOpacity=".35" transform="rotate(-28 268 114)" />
+        <g transform="rotate(-16 270 140)">
+          <path d="M138 140A132 54 0 0 0 402 140" stroke="url(#ring-front)" strokeWidth="15" strokeLinecap="round" />
+          <path d="M146 146A124 46 0 0 0 394 146" stroke="#fff" strokeOpacity=".45" strokeWidth="1.5" />
+          <rect x="128" y="124" width="22" height="34" rx="8" fill="#2b2620" stroke="#e3cc9b" strokeOpacity=".6" />
+          <rect x="390" y="124" width="22" height="34" rx="8" fill="#2b2620" stroke="#e3cc9b" strokeOpacity=".6" />
+        </g>
+        <circle cx="356" cy="70" r="5" fill="#e3cc9b" />
+        <circle cx="160" cy="64" r="2.5" fill="#fbf3e2" fillOpacity=".7" />
       </svg>
     </section>
 
