@@ -46,7 +46,7 @@ src/
     HomePage, MembersPage, SessionsPage, CatalogPage, MemberRecordsPage, ReportsPage
   components/           Tekrar kullanılan parçalar
     Sidebar, Toolbar, EditForm, Feedback, ScheduleTable, StatCard, Icon,
-    ConfirmDialog ★, SessionParticipants ★, MemberBookings ★, DueTracker ★
+    ApiStatus ★, ConfirmDialog ★, SessionParticipants ★, MemberBookings ★, DueTracker ★
   services/             Tüm API adresleri burada (her konu kendi dosyasında)
     member, session, catalog, trainer, dashboard, due ★, report ★
   hooks/useResource.js  Yükleniyor / hata / veri / yenileme durumu
@@ -91,6 +91,10 @@ src/
 
 | | Dosyalar |
 |---|---|
-| **Hazır geldi (değiştirilmedi)** | `HomePage`, `DashboardLayout`, `Toolbar`, `AppFooter`, `StatCard`, `EditForm`, `useResource`, `dashboard.service.js`, `styles.css`, `main.jsx` |
-| **Değiştirildi** | `App.jsx` (Raporlar + salon parametresi), `api.js` (204 ve 409), `Sidebar` (Raporlar), `Feedback` (durum koduna göre başlık), `Icon` (yeni simgeler), `ScheduleTable` (doluluk, katılımcılar, sil), `MembersPage` (silme), `SessionsPage` (silme, katılımcılar, salon filtresiyle açılış), `CatalogPage` (tam CRUD + taşıma), `MemberRecordsPage` (oturum kayıtları, aidat takibi), `member/session/catalog/trainer.service.js`, `studio-theme.css`, `tests/services.test.js` |
-| **Yeni eklendi** | `pages/ReportsPage.jsx`, `components/ConfirmDialog.jsx`, `SessionParticipants.jsx`, `MemberBookings.jsx`, `DueTracker.jsx`, `services/due.service.js`, `report.service.js` |
+| **Hazır geldi (değiştirilmedi)** | `HomePage`, `DashboardLayout`, `AppFooter`, `StatCard`, `EditForm`, `useResource`, `dashboard.service.js`, `styles.css`, `main.jsx` |
+| **Değiştirildi** | `App.jsx` (Raporlar + salon parametresi), `api.js` (204 ve 409), `Sidebar` (Raporlar + API durum göstergesi), `Toolbar` (bugünün tarihi), `Feedback` (durum koduna göre başlık), `Icon` (yeni simgeler), `ScheduleTable` (doluluk, katılımcılar, sil), `MembersPage` (silme), `SessionsPage` (silme, katılımcılar, salon filtresiyle açılış), `CatalogPage` (tam CRUD + taşıma), `MemberRecordsPage` (oturum kayıtları, aidat takibi), `member/session/catalog/trainer.service.js`, `studio-theme.css` (yeni arayüz tasarımı), `tests/services.test.js` |
+| **Yeni eklendi** | `pages/ReportsPage.jsx`, `components/ConfirmDialog.jsx`, `ApiStatus.jsx`, `SessionParticipants.jsx`, `MemberBookings.jsx`, `DueTracker.jsx`, `services/due.service.js`, `report.service.js` |
+
+### Arayüz tasarımı
+
+`studio-theme.css` yeniden düzenlendi: açık renkli kenar menü, yeşil vurgu rengi, kart ve tablo görünümü, satır işlemleri için küçük düğmeler (Sil kırmızı), ödendi/bekliyor rozetleri, form odak halkası ve telefon görünümü. Bileşenlerin davranışı ve API çağrıları değişmedi. Kenar menünün altındaki **API durum göstergesi** (`ApiStatus.jsx`) `dashboard.service.js` içindeki `getDashboardSummary` metodunu kullanır: yeşil nokta API'nin (ve arkasındaki Supabase'in) yanıt verdiğini, kırmızı nokta API'ye ulaşılamadığını gösterir; tıklanınca yeniden dener.

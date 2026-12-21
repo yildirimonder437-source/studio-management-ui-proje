@@ -1,5 +1,6 @@
 // Sol menü bağlantılarını gruplar ve açık sayfayı işaretler.
 import Icon from './Icon.jsx';
+import ApiStatus from './ApiStatus.jsx';
 
 const groups = [
   { label: 'Günlük işler', links: [
@@ -28,6 +29,6 @@ export default function Sidebar({ page, onNavigate, open }) {
         </a>)}
       </div>)}
     </nav>
-    <div className="sidebar-bottom"><Icon name="studio" size={19} /><span>Stüdyo yönetim paneli</span></div>
+    <div className="sidebar-bottom"><ApiStatus /></div>
   </aside>;
 }

@@ -1,5 +1,6 @@
 // Üst çubuğu ve küçük ekranlarda menüyü açıp kapatan düğmeyi gösterir.
 import Icon from './Icon.jsx';
+import { dateLabel, studioDate } from '../api.js';
 
 export default function Toolbar({ pageLabel, menuOpen, toggleMenu }) {
   return <header className="toolbar">
@@ -11,6 +12,9 @@ export default function Toolbar({ pageLabel, menuOpen, toggleMenu }) {
       <span className="toolbar-divider" aria-hidden="true">/</span>
       <strong>{pageLabel}</strong>
     </div>
-    <a className="toolbar-program" href="#sessions"><Icon name="calendar" size={17} /> <span>Ders programı</span></a>
+    <div className="toolbar-end">
+      <span className="toolbar-date">{dateLabel(studioDate())}</span>
+      <a className="toolbar-program" href="#sessions"><Icon name="calendar" size={17} /> <span>Ders programı</span></a>
+    </div>
   </header>;
 }
