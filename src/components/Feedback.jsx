@@ -1,4 +1,6 @@
 // Yükleme, hata, boş liste ve veri hazır durumlarını ekranda ayırır.
+import Icon from './Icon.jsx';
+import { navigation } from './Sidebar.jsx';
 // Hata başlığı HTTP durum koduna göre seçilir; ayrıntılı neden API'nin mesajından gelir.
 const errorTitles = {
   400: 'Form bilgilerini kontrol edin',
@@ -16,5 +18,7 @@ export function Resource({ resource, children, empty = 'Henüz kayıt bulunmuyor
   return resource.data !== null ? children(resource.data) : null;
 }
 export function PageHeading({ title, description, children }) {
-  return <div className="page-heading"><div><p className="eyebrow">STÜDYO YÖNETİMİ</p><h1>{title}</h1><p className="muted">{description}</p></div><div className="heading-actions">{children}</div></div>;
+  // Başlığın simgesi, menüde aynı adı taşıyan bağlantının simgesinden alınır.
+  const icon = navigation.find(([, label]) => label === title)?.[2];
+  return <div className="page-heading"><div className="page-title">{icon && <span className="page-icon"><Icon name={icon} size={24} /></span>}<div><p className="eyebrow">STÜDYO YÖNETİMİ</p><h1>{title}</h1><p className="muted">{description}</p></div></div><div className="heading-actions">{children}</div></div>;
 }

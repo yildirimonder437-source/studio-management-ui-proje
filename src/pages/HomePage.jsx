@@ -1,9 +1,10 @@
 // Genel bakış sayılarını ve bugünkü programı ayrı servislerden alır.
 import { useState } from 'react';
 import useResource from '../hooks/useResource.js';
-import { dateLabel, studioDate } from '../api.js';
+import { dateLabel, money, studioDate } from '../api.js';
 import { getDashboardSummary } from '../services/dashboard.service.js';
 import { getTodaySessions } from '../services/session.service.js';
+import { getCollectionReport } from '../services/report.service.js';
 import { Resource } from '../components/Feedback.jsx';
 import StatCard from '../components/StatCard.jsx';
 import ScheduleTable from '../components/ScheduleTable.jsx';
@@ -32,10 +33,28 @@ function TodaySchedule({ sessions, selectedRoom, onRoomChange }) {
   </>;
 }
 
+// Tahsilat özeti: toplamlar API'de hesaplanır (Raporlar sayfasıyla aynı uç nokta).
+const loadCollection = (options) => getCollectionReport({ date: studioDate() }, options);
+
+function FinanceSummary({ data }) {
+  const total = data.monthlyCollected + data.pendingAmount;
+  const ratio = total > 0 ? Math.round((data.monthlyCollected / total) * 100) : 0;
+  return <a className="finance-strip" href="#reports" aria-label="Tahsilat özeti, Raporlar sayfasını aç">
+    <div className="finance-item"><span>Bu hafta tahsilat</span><strong>{money(data.weeklyCollected)}</strong><small>{data.weeklyPaidCount} ödeme</small></div>
+    <div className="finance-item"><span>Bu ay tahsilat</span><strong>{money(data.monthlyCollected)}</strong><small>{data.monthlyPaidCount} ödeme</small></div>
+    <div className="finance-item pending"><span>Bekleyen aidat</span><strong>{money(data.pendingAmount)}</strong><small>{data.pendingCount} kayıt</small></div>
+    <div className="finance-item finance-ratio">
+      <span>Tahsilat oranı</span><strong>%{ratio}</strong>
+      <span className="bar-track" aria-hidden="true"><span className="bar-fill" style={{ width: `${ratio}%` }} /></span>
+    </div>
+  </a>;
+}
+
 export default function HomePage() {
   const [selectedRoom, setSelectedRoom] = useState('');
   const summary = useResource(getDashboardSummary);
   const sessions = useResource(getTodaySessions);
+  const collection = useResource(loadCollection);
 
   return <>
     <section className="studio-welcome" aria-labelledby="home-title">
@@ -67,13 +86,14 @@ export default function HomePage() {
         <StatCard label="Üye" value={data.members} icon="members" tone="blue" href="#members" />
         <StatCard label="Eğitmen" value={data.trainers} icon="trainers" tone="green" href="#trainers" />
       </div>}</Resource>
+      <Resource resource={collection}>{(data) => <FinanceSummary data={data} />}</Resource>
     </section>
 
     <section className="panel schedule-panel" aria-labelledby="today-title">
       <div className="panel-heading">
         <div><span className="eyebrow">DERS PROGRAMI</span><h2 id="today-title">Bugünkü oturumlar</h2></div>
         <div className="schedule-actions">
-          <button className="icon-button schedule-refresh" type="button" aria-label="Genel bakışı yenile" title="Genel bakışı yenile" onClick={() => { summary.reload(); sessions.reload(); }}><Icon name="refresh" size={19} /></button>
+          <button className="icon-button schedule-refresh" type="button" aria-label="Genel bakışı yenile" title="Genel bakışı yenile" onClick={() => { summary.reload(); sessions.reload(); collection.reload(); }}><Icon name="refresh" size={19} /></button>
           <a className="button secondary" href="#sessions">Tüm program <Icon name="arrow" size={16} /></a>
         </div>
       </div>

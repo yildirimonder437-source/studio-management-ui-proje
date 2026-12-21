@@ -113,7 +113,7 @@ export default function MembersPage({ startCreating = false }) {
                   <tbody>
                     {filtered.map((member) => (
                       <tr key={member.id}>
-                        <td className="lesson-name"><span className="member-cell"><span className="member-avatar" aria-hidden="true">{member.name.trim().slice(0, 1).toLocaleUpperCase('tr-TR')}</span>{member.name}</span></td>
+                        <td className="lesson-name"><span className="member-cell"><span className="member-avatar" data-tone={member.name.length % 5} aria-hidden="true">{member.name.trim().slice(0, 1).toLocaleUpperCase('tr-TR')}</span>{member.name}</span></td>
                         <td><span className="id-chip">#{member.id}</span></td>
                         <td>
                           <div className="row-actions">
