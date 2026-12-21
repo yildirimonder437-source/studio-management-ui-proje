@@ -14,8 +14,9 @@ export default function EditForm({ initial, fields, onSave, label = 'Değişikli
     setError(null); setSuccess(false);
     const form = event.currentTarget;
     if (!form.checkValidity()) {
-      setError(new ApiError('Zorunlu alanları doldurun; tarih, saat ve tutar aralıklarını kontrol edin.', 400));
-      form.querySelector(':invalid')?.focus();
+      const invalid = form.querySelector('input:invalid, select:invalid, textarea:invalid');
+      setError(new ApiError(invalidMessage(invalid), 400));
+      invalid?.focus();
       return;
     }
     if (typeof values.name === 'string' && values.name.trim().length < 2) {
@@ -39,6 +40,20 @@ export default function EditForm({ initial, fields, onSave, label = 'Değişikli
       <div className="form-actions"><button className="button primary" type="submit">{busy ? 'Kaydediliyor…' : label}</button>{onCancel && <button className="button secondary" type="button" onClick={onCancel}>Vazgeç</button>}</div>
     </fieldset>
   </form>;
+}
+
+// Tarayıcının doğrulama sonucunu (validity) alanın adıyla Türkçe bir cümleye çevirir.
+// Örnek: boş ad → "Üye adı boş bırakılamaz." Kullanıcı hangi alanın neden hatalı olduğunu görür.
+function invalidMessage(input) {
+  if (!input) return 'Form bilgilerini kontrol edin.';
+  const label = input.closest('label')?.querySelector('span')?.textContent?.trim() || 'Bu alan';
+  const v = input.validity;
+  if (v.valueMissing) return `${label} boş bırakılamaz.`;
+  if (v.tooShort) return `${label} en az ${input.minLength} karakter olmalıdır.`;
+  if (v.tooLong) return `${label} en fazla ${input.maxLength} karakter olabilir.`;
+  if (v.rangeUnderflow || v.rangeOverflow) return `${label} ${input.min} ile ${input.max} arasında olmalıdır.`;
+  if (v.stepMismatch) return `${label} en fazla iki ondalık basamaklı olmalıdır.`;
+  return `${label} için geçerli bir değer girin.`;
 }
 
 export const nameField = { name: 'name', label: 'Üye adı', required: true, minLength: 2, maxLength: 100, autoComplete: 'off' };

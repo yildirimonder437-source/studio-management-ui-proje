@@ -384,6 +384,8 @@ td small { color: var(--muted); }
 .field input::placeholder { color: #6f6290; }
 .field input:hover, .field select:hover { border-color: rgba(196, 160, 255, .42); }
 .field input:focus, .field select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(226, 192, 125, .16), inset 0 2px 6px rgba(0, 0, 0, .3); }
+/* Hatalı alan: tarayıcı doğrulaması geçmezse ve kullanıcı alana dokunduysa kırmızımsı çerçeve */
+.edit-form .field input:user-invalid, .edit-form .field select:user-invalid { border-color: rgba(246, 135, 111, .7); box-shadow: 0 0 0 4px rgba(246, 135, 111, .14); }
 .field input::-webkit-calendar-picker-indicator { opacity: .85; cursor: pointer; }
 .form-actions { margin-top: 22px; gap: 10px; }
 .edit-form { margin-top: 18px; }
