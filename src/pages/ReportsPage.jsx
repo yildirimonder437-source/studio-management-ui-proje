@@ -119,9 +119,9 @@ export default function ReportsPage() {
                       <tbody>
                         {rows.map((row) => (
                           <tr key={row.month}>
-                            <td className="lesson-name">{monthLabel(row.month)}</td>
-                            <td>{money(row.collected)} <small>({row.collectedCount})</small></td>
-                            <td>{money(row.pending)} <small>({row.pendingCount})</small></td>
+                            <td className="lesson-name" data-label="Ay">{monthLabel(row.month)}</td>
+                            <td data-label="Tahsil edilen"><span>{money(row.collected)} <small>({row.collectedCount})</small></span></td>
+                            <td data-label="Bekleyen (o dönemin)"><span>{money(row.pending)} <small>({row.pendingCount})</small></span></td>
                             <td className="bar-column">
                               <div className="bar-track" aria-hidden="true">
                                 <span className="bar-fill" style={{ width: `${(row.collected / max) * 100}%` }} />

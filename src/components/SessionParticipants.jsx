@@ -81,9 +81,9 @@ export default function SessionParticipants({ session, onChanged, onClose }) {
               <tbody>
                 {data.map((booking) => (
                   <tr key={booking.id}>
-                    <td className="lesson-name">{booking.memberName}</td>
-                    <td>#{booking.memberId}</td>
-                    <td>{shortDate(booking.createdAt.slice(0, 10))}</td>
+                    <td className="lesson-name" data-label="Üye">{booking.memberName}</td>
+                    <td data-label="Üye no">#{booking.memberId}</td>
+                    <td data-label="Kayıt tarihi">{shortDate(booking.createdAt.slice(0, 10))}</td>
                     <td>
                       <button className="text-button danger" onClick={() => { setRemoving(booking); setNotice(''); }}
                         aria-label={`${booking.memberName} kaydını bu oturumdan kaldır`}>

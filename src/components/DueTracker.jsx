@@ -110,11 +110,11 @@ export default function DueTracker({ members, onChanged, refreshKey = 0 }) {
                   const key = `${due.memberId}:${due.period}`;
                   return (
                     <tr key={key}>
-                      <td className="lesson-name">{due.memberName} <small>#{due.memberId}</small></td>
-                      <td>{monthLabel(due.period)}</td>
-                      <td>{money(due.amount)}</td>
-                      <td><span className={`badge ${due.isPaid ? 'paid' : 'unpaid'}`}>{due.isPaid ? 'Ödendi' : 'Bekliyor'}</span></td>
-                      <td>{due.paidOn ? shortDate(due.paidOn) : '—'}</td>
+                      <td className="lesson-name" data-label="Üye"><span>{due.memberName} <small>#{due.memberId}</small></span></td>
+                      <td data-label="Dönem">{monthLabel(due.period)}</td>
+                      <td data-label="Tutar">{money(due.amount)}</td>
+                      <td data-label="Durum"><span className={`badge ${due.isPaid ? 'paid' : 'unpaid'}`}>{due.isPaid ? 'Ödendi' : 'Bekliyor'}</span></td>
+                      <td data-label="Ödeme tarihi">{due.paidOn ? shortDate(due.paidOn) : '—'}</td>
                       <td>
                         <div className="row-actions">
                           <button className="text-button" disabled={busyKey === key} onClick={() => toggle(due)}>

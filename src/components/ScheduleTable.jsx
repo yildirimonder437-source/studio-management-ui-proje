@@ -19,12 +19,12 @@ export default function ScheduleTable({ sessions, showDate = false, onEdit, onPa
       {hasActions && <th><span className="sr-only">İşlem</span></th>}
     </tr></thead>
     <tbody>{sessions.map((session) => <tr key={session.id}>
-      {showDate && <td className="nowrap">{dateLabel(session.date)}</td>}
-      <td><span className="time-pill">{session.time}</span></td>
-      <td className="lesson-name">{session.lesson}</td>
-      <td>{session.room}</td>
-      <td><span className="trainer-cell"><span className="initial" data-tone={session.trainer.length % 5}>{session.trainer.slice(0, 1)}</span>{session.trainer}</span></td>
-      {showCapacity && <td><Capacity session={session} /></td>}
+      {showDate && <td className="nowrap" data-label="Tarih">{dateLabel(session.date)}</td>}
+      <td data-label="Saat"><span className="time-pill">{session.time}</span></td>
+      <td className="lesson-name" data-label="Ders">{session.lesson}</td>
+      <td data-label="Salon">{session.room}</td>
+      <td data-label="Eğitmen"><span className="trainer-cell"><span className="initial" data-tone={session.trainer.length % 5}>{session.trainer.slice(0, 1)}</span>{session.trainer}</span></td>
+      {showCapacity && <td data-label="Doluluk"><Capacity session={session} /></td>}
       {hasActions && <td><div className="row-actions">
         {onEdit && <button className="text-button" aria-label={`${session.lesson}, ${session.time} oturumunu düzenle`} onClick={() => onEdit(session)}>Düzenle</button>}
         {onParticipants && <button className="text-button" aria-label={`${session.lesson}, ${session.time} oturumunun katılımcıları`} onClick={() => onParticipants(session)}>Katılımcılar</button>}

@@ -56,7 +56,7 @@ function FinanceSummary({ data }) {
       <span className="finance-label">Tahsilat oranı</span>
       <strong className="finance-value">%{ratio}</strong>
       <span className="bar-track" aria-hidden="true"><span className="bar-fill" style={{ width: `${ratio}%` }} /></span>
-      <small>Bu ay tahsil edilen / toplam</small>
+      <small>Bu ay tahsil edilen ÷ (tahsil edilen + bekleyen)</small>
     </a>
   </div>;
 }
@@ -139,7 +139,7 @@ export default function HomePage() {
       <Resource resource={sessions} empty="Bugün için planlanmış ders yok. Yeni oturum ekleyebilir veya tüm programı açabilirsiniz.">
         {(data) => <TodaySchedule sessions={data} selectedRoom={selectedRoom} onRoomChange={setSelectedRoom} />}
       </Resource>
-      <div className="panel-footnote">Saatler Türkiye saatine göre gösterilir.<span className="mobile-table-note"> Tabloyu yana kaydırabilirsiniz.</span></div>
+      <div className="panel-footnote">Saatler Türkiye saatine göre gösterilir.</div>
     </section>
   </>;
 }

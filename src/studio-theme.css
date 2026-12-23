@@ -353,7 +353,6 @@ tr:hover td, tbody tr:hover td { background: rgba(139, 92, 246, .08); }
 .trainer-cell, .member-cell { display: inline-flex; align-items: center; gap: 11px; color: #f3effa; font-weight: 500; }
 .id-chip { display: inline-block; padding: 3px 9px; border-radius: 8px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); color: #b1a5cc; font-size: .75rem; font-weight: 600; }
 td small { color: var(--muted); }
-.mobile-table-note { display: none; }
 .form-panel .table-scroll { margin: 0 -28px -28px; width: auto; max-width: none; }
 
 /* 10. Rozetler ve doluluk */
@@ -548,7 +547,6 @@ td small { color: var(--muted); }
   .report-grid { grid-template-columns: 1fr; gap: 10px; }
   .confirm-dialog { padding: 22px; }
   .inline-form .button, .card-actions .button { flex: 1 1 auto; }
-  .mobile-table-note { display: inline; }
   .app-footer { padding: 16px 14px; }
 }
 @media (max-width: 375px) {
@@ -561,3 +559,23 @@ td small { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   main, .studio-motion .orb, .api-status.ok .status-dot::after { animation: none; }
 }
+
+/* 20. Telefonda tablolar: her satır bir karta dönüşür, yana kaydırmak gerekmez.
+   Sütun adı, hücredeki data-label özelliğinden okunur (ör. <td data-label="Salon">). */
+@media (max-width: 760px) {
+  .table-scroll table, .table-scroll tbody { display: block; width: 100%; min-width: 0; }
+  .table-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-scroll tbody tr { display: block; padding: 10px 0; border-top: 1px solid var(--line); }
+  .table-scroll tbody tr:first-child { border-top: 0; }
+  .table-scroll td, .schedule-panel .table-scroll td {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    width: 100%; min-width: 0; padding: 7px 16px; border-top: 0; text-align: right;
+  }
+  .table-scroll td::before { content: attr(data-label); color: #a596c2; font-size: .74rem; font-weight: 600; text-align: left; flex-shrink: 0; }
+  .table-scroll td:not([data-label]) { justify-content: flex-start; padding-top: 10px; }
+  .table-scroll td:not([data-label])::before { content: none; }
+  .table-scroll .row-actions .text-button, .table-scroll td > .text-button { padding: 9px 13px; }
+  .table-scroll td.bar-column { display: block; }
+}
+/* Klavye kullanıcıları için "İçeriğe geç" bağlantısı: koyu temada okunur renkler */
+.skip-link { background: var(--gold-light); color: #1a0f2b; font-weight: 600; }

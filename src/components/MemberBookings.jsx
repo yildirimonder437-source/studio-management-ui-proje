@@ -80,10 +80,10 @@ export default function MemberBookings({ memberId, memberName }) {
               <tbody>
                 {data.map((booking) => (
                   <tr key={booking.id}>
-                    <td>{dateLabel(booking.date)}</td>
-                    <td><span className="time-pill">{booking.time}</span></td>
-                    <td className="lesson-name">{booking.lesson}</td>
-                    <td>{booking.room}</td>
+                    <td data-label="Tarih">{dateLabel(booking.date)}</td>
+                    <td data-label="Saat"><span className="time-pill">{booking.time}</span></td>
+                    <td className="lesson-name" data-label="Ders">{booking.lesson}</td>
+                    <td data-label="Salon">{booking.room}</td>
                     <td>
                       <button className="text-button danger" onClick={() => { setRemoving(booking); setNotice(''); }}
                         aria-label={`${booking.lesson} ${booking.time} kaydını kaldır`}>
