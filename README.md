@@ -6,7 +6,7 @@ Pilates / yoga stüdyosu yönetim paneli (**React 19 + Vite**). Üyeler, salonla
 
 ## Repolar
 
-| | Bu proje (benim reponu) | Başlangıç reposu (ders için verilen) |
+| | Bu proje (benim repom) | Başlangıç reposu (ders için verilen) |
 |---|---|---|
 | **API** | [yildirimonder437-source/studio-management-api](https://github.com/yildirimonder437-source/studio-management-api) | [goncakoprulu/studio-management-api](https://github.com/goncakoprulu/studio-management-api) |
 | **UI** | [yildirimonder437-source/studio-management-ui-proje](https://github.com/yildirimonder437-source/studio-management-ui-proje) | [goncakoprulu/studio-management-starter](https://github.com/goncakoprulu/studio-management-starter) |
@@ -14,6 +14,12 @@ Pilates / yoga stüdyosu yönetim paneli (**React 19 + Vite**). Üyeler, salonla
 ---
 
 ## 1. Çalıştırma
+
+Kodun güncel hâli `developer` dalındadır:
+```sh
+git clone -b developer https://github.com/yildirimonder437-source/studio-management-ui-proje.git
+cd studio-management-ui-proje
+```
 
 1. **API'yi başlatın** (API reposundaki README → `dotnet run --launch-profile http`). Swagger: http://localhost:5050/swagger
 2. Bu klasörde (Node.js 22.12+):
@@ -71,7 +77,7 @@ src/
 
 **Durumlar:** Her listede yükleniyor (spinner), boş liste ve hata (yeniden dene) durumları vardır (`Feedback.jsx`). Formlar boş/kısa adı ve aralık dışı tutarı tarayıcıda engeller. API'den gelen 400 alan hataları ve 409 iş kuralı mesajları kullanıcıya aynen gösterilir.
 
-**Mobil uyum:** 760 px altında menü çekmeceye dönüşür, tablolar yana kayar, kartlar ve form düğmeleri tek sütuna iner.
+**Mobil uyum:** 760 px altında menü çekmeceye dönüşür, kartlar ve form düğmeleri tek sütuna iner. Tablolarda her satır bir karta dönüşür: sütun adı `<td data-label="Salon">` özelliğinden CSS ile yazılır, yana kaydırmak gerekmez.
 
 ---
 
@@ -91,9 +97,18 @@ src/
 
 | | Dosyalar |
 |---|---|
-| **Hazır geldi (değiştirilmedi)** | `DashboardLayout`, `StatCard`, `EditForm`, `useResource`, `dashboard.service.js`, `styles.css` |
-| **Değiştirildi** | `main.jsx` (3D kart efektini başlatır), `AppFooter` (marka adı), `App.jsx` (Raporlar + salon parametresi, sekme başlığı), `api.js` (204 ve 409), `Sidebar` (Raporlar, API durum göstergesi, marka adı), `Toolbar` (bugünün tarihi), `Feedback` (durum koduna göre başlık, sayfa başlığında menüdeki simge), `HomePage` (tahsilat kartları, karşılama görseli), `Icon` (yeni simgeler), `ScheduleTable` (doluluk, katılımcılar, sil), `MembersPage` (silme), `SessionsPage` (silme, katılımcılar, salon filtresiyle açılış), `CatalogPage` (tam CRUD + taşıma), `MemberRecordsPage` (oturum kayıtları, aidat takibi), `member/session/catalog/trainer.service.js`, `studio-theme.css` (yeni arayüz tasarımı), `tests/services.test.js` |
+| **Hazır geldi (değiştirilmedi)** | `DashboardLayout`, `StatCard`, `useResource`, `dashboard.service.js`, `styles.css` |
+| **Değiştirildi** | `main.jsx` (3D kart efektini başlatır), `AppFooter` (marka adı), `App.jsx` (Raporlar + salon parametresi, sekme başlığı), `api.js` (204 ve 409), `Sidebar` (Raporlar, API durum göstergesi, marka adı), `Toolbar` (bugünün tarihi), `Feedback` (durum koduna göre başlık, sayfa başlığında menüdeki simge), `HomePage` (tahsilat kartları, karşılama görseli), `Icon` (yeni simgeler), `EditForm` (hatalı alanı adıyla ve nedeniyle gösterme), `ScheduleTable` (doluluk, katılımcılar, sil), `MembersPage` (silme), `SessionsPage` (silme, katılımcılar, salon filtresiyle açılış), `CatalogPage` (tam CRUD + taşıma), `MemberRecordsPage` (oturum kayıtları, aidat takibi), `member/session/catalog/trainer.service.js`, `studio-theme.css` (yeni arayüz tasarımı), `tests/services.test.js` |
 | **Yeni eklendi** | `pages/ReportsPage.jsx`, `tilt.js`, `components/ConfirmDialog.jsx`, `ApiStatus.jsx`, `SessionParticipants.jsx`, `MemberBookings.jsx`, `DueTracker.jsx`, `services/due.service.js`, `report.service.js` |
+
+### Dal (branch) ve pull request akışı
+
+| Dal | İçerik |
+|---|---|
+| `main` | Ders için verilen başlangıç projesi |
+| `developer` | Benim geliştirmelerim; her özellik ayrı ve ne yaptığını anlatan bir commit |
+
+Geliştirmeler `developer` dalında commit edildi, çalıştığı doğrulandıktan sonra `developer → main` pull request'i açıldı. Yalnızca benim eklediğim kodu görmek için PR'daki **Files changed** sekmesine bakılabilir.
 
 ### Arayüz tasarımı
 
